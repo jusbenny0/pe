@@ -228,200 +228,67 @@ func TestResourceSubLangString(t *testing.T) {
 }
 
 func TestPrettyResourceLang(t *testing.T) {
-
-	type resourceLang struct {
-		lang    ResourceLang
-		subLang int
-	}
-
 	tests := []struct {
-		in  resourceLang
+		id  uint32
 		out string
 	}{
-		{
-			resourceLang{
-				lang:    LangEnglish,
-				subLang: 0x1,
-			},
-			"English United States (en-US)",
-		},
-		{
-			resourceLang{
-				lang:    ResourceLang(0xff),
-				subLang: 0x1,
-			},
-			"?",
-		},
-		// Chinese (primary 0x0004): zh-TW (0x0404), zh-CN (0x0804), zh-HK (0x0C04), zh-SG (0x1004), zh-MO (0x1404)
-		{
-			resourceLang{lang: ResourceLang(0x04), subLang: 0x1},
-			"Chinese (Traditional) Taiwan (zh-TW)",
-		},
-		{
-			resourceLang{lang: ResourceLang(0x04), subLang: 0x2},
-			"Chinese (Simplified) People's Republic Of China (zh-CN)",
-		},
-		{
-			resourceLang{lang: ResourceLang(0x04), subLang: 0x3},
-			"Chinese (Traditional) Hong Kong S.a.r. (zh-HK)",
-		},
-		{
-			resourceLang{lang: ResourceLang(0x04), subLang: 0x4},
-			"Chinese (Simplified) Singapore (zh-SG)",
-		},
-		{
-			resourceLang{lang: ResourceLang(0x04), subLang: 0x5},
-			"Chinese (Traditional) Macao S.a.r. (zh-MO)",
-		},
-		{
-			resourceLang{lang: ResourceLang(0x04), subLang: 0x1e},
-			"Chinese (Simplified) (zh-Hans)",
-		},
-		{
-			resourceLang{lang: ResourceLang(0x04), subLang: 0x1f},
-			"Chinese (Traditional) (zh-Hant)",
-		},
-		// Norwegian (primary 0x0014): nb-NO (0x0414), nn-NO (0x0814)
-		{
-			resourceLang{lang: ResourceLang(0x14), subLang: 0x1},
-			"Norwegian (Bokmal) Norway (nb-NO)",
-		},
-		{
-			resourceLang{lang: ResourceLang(0x14), subLang: 0x2},
-			"Norwegian (Nynorsk) Norway (nn-NO)",
-		},
-		// Catalan / Valencian (primary 0x0003): ca-ES-valencia (0x0803)
-		{
-			resourceLang{lang: LangCatalan, subLang: 0x2},
-			"Valencian Spain (ca-ESvalencia)",
-		},
-		// Croatian / Serbian / Bosnian (primary 0x001A)
-		{
-			resourceLang{lang: LangCroatian, subLang: 0x2},
-			"Serbian (Latin) Serbia And Montenegro (Former) (sr-Latn-CS)",
-		},
-		{
-			resourceLang{lang: LangCroatian, subLang: 0x3},
-			"Serbian (Cyrillic) Serbia And Montenegro (Former) (sr-Cyrl-CS)",
-		},
-		{
-			resourceLang{lang: LangCroatian, subLang: 0x5},
-			"Bosnian (Latin) Bosnia And Herzegovina (bs-Latn-BA)",
-		},
-		{
-			resourceLang{lang: LangCroatian, subLang: 0x6},
-			"Serbian (Latin) Bosnia And Herzegovina (sr-Latn-BA)",
-		},
-		{
-			resourceLang{lang: LangCroatian, subLang: 0x7},
-			"Serbian (Cyrillic) Bosnia And Herzegovina (sr-Cyrl-BA)",
-		},
-		{
-			resourceLang{lang: LangCroatian, subLang: 0x8},
-			"Bosnian (Cyrillic) Bosnia And Herzegovina (bs-Cyrl-BA)",
-		},
-		{
-			resourceLang{lang: LangCroatian, subLang: 0x9},
-			"Serbian (Latin) Serbia (sr-Latn-RS)",
-		},
-		{
-			resourceLang{lang: LangCroatian, subLang: 0xa},
-			"Serbian (Cyrillic) Serbia (sr-Cyrl-RS)",
-		},
-		{
-			resourceLang{lang: LangCroatian, subLang: 0xb},
-			"Serbian (Latin) Montenegro (sr-Latn-ME)",
-		},
-		{
-			resourceLang{lang: LangCroatian, subLang: 0xc},
-			"Serbian (Cyrillic) Montenegro (sr-Cyrl-ME)",
-		},
-		// Azerbaijani (primary 0x002C): az-Cyrl-AZ (0x082C)
-		{
-			resourceLang{lang: LangAzerbaijaniLatin, subLang: 0x2},
-			"Azerbaijani (Cyrillic) Azerbaijan (az-Cyrl-AZ)",
-		},
-		// Lower Sorbian (primary 0x002E): dsb-DE (0x082E)
-		{
-			resourceLang{lang: LangUpperSorbian, subLang: 0x2},
-			"Lower Sorbian Germany (dsb-DE)",
-		},
-		// Sami (primary 0x003B): smj/sma/sms/smn
-		{
-			resourceLang{lang: LangSamiNorthern, subLang: 0x4},
-			"Sami (Lule) Norway (smj-NO)",
-		},
-		{
-			resourceLang{lang: LangSamiNorthern, subLang: 0x5},
-			"Sami (Lule) Sweden (smj-SE)",
-		},
-		{
-			resourceLang{lang: LangSamiNorthern, subLang: 0x6},
-			"Sami (Southern) Norway (sma-NO)",
-		},
-		{
-			resourceLang{lang: LangSamiNorthern, subLang: 0x7},
-			"Sami (Southern) Sweden (sma-SE)",
-		},
-		{
-			resourceLang{lang: LangSamiNorthern, subLang: 0x8},
-			"Sami (Skolt) Finland (sms-FI)",
-		},
-		{
-			resourceLang{lang: LangSamiNorthern, subLang: 0x9},
-			"Sami (Inari) Finland (smn-FI)",
-		},
-		// Uzbek (primary 0x0043): uz-Cyrl-UZ (0x0843)
-		{
-			resourceLang{lang: LangUzbekLatin, subLang: 0x2},
-			"Uzbek (Cyrillic) Uzbekistan (uz-Cyrl-UZ)",
-		},
-		// Dzongkha (primary 0x0051): dz-BT (0x0C51)
-		{
-			resourceLang{lang: LangTibetan, subLang: 0x3},
-			"Dzongkha Bhutan (dz-BT)",
-		},
-		// Previously misplaced entries must not return another language
-		{
-			resourceLang{lang: LangDutch, subLang: 0x3},
-			"?",
-		},
-		{
-			resourceLang{lang: LangCherokee, subLang: 0x0},
-			"?",
-		},
-		{
-			resourceLang{lang: LangAssamese, subLang: 0x2},
-			"?",
-		},
-		{
-			resourceLang{lang: LangBelarusian, subLang: 0x8},
-			"?",
-		},
-		{
-			resourceLang{lang: LangScottishGaelic, subLang: 0xa},
-			"?",
-		},
-		{
-			resourceLang{lang: LangUyghur, subLang: 0x2},
-			"?",
-		},
-		// Existing exported non-primary constants keep working
-		{
-			resourceLang{lang: LangChineseSimplified, subLang: 0x2},
-			"Chinese (Simplified) People's Republic Of China (zh-CN)",
-		},
+		{0x0409, "English United States (en-US)"},
+		{0x04FF, "?"},
+		{0x0004, "Chinese (Simplified) (zh-Hans)"},
+		{0x0404, "Chinese (Traditional) Taiwan (zh-TW)"},
+		{0x0804, "Chinese (Simplified) People's Republic Of China (zh-CN)"},
+		{0x0C04, "Chinese (Traditional) Hong Kong S.a.r. (zh-HK)"},
+		{0x1004, "Chinese (Simplified) Singapore (zh-SG)"},
+		{0x1404, "Chinese (Traditional) Macao S.a.r. (zh-MO)"},
+		{0x7804, "?"},
+		{0x7C04, "Chinese (Traditional) (zh-Hant)"},
+		{0x0414, "Norwegian (Bokmal) Norway (nb-NO)"},
+		{0x0814, "Norwegian (Nynorsk) Norway (nn-NO)"},
+		{0x0803, "Valencian Spain (ca-ESvalencia)"},
+		{0x081A, "Serbian (Latin) Serbia And Montenegro (Former) (sr-Latn-CS)"},
+		{0x0C1A, "Serbian (Cyrillic) Serbia And Montenegro (Former) (sr-Cyrl-CS)"},
+		{0x141A, "Bosnian (Latin) Bosnia And Herzegovina (bs-Latn-BA)"},
+		{0x181A, "Serbian (Latin) Bosnia And Herzegovina (sr-Latn-BA)"},
+		{0x1C1A, "Serbian (Cyrillic) Bosnia And Herzegovina (sr-Cyrl-BA)"},
+		{0x201A, "Bosnian (Cyrillic) Bosnia And Herzegovina (bs-Cyrl-BA)"},
+		{0x241A, "Serbian (Latin) Serbia (sr-Latn-RS)"},
+		{0x281A, "Serbian (Cyrillic) Serbia (sr-Cyrl-RS)"},
+		{0x2C1A, "Serbian (Latin) Montenegro (sr-Latn-ME)"},
+		{0x301A, "Serbian (Cyrillic) Montenegro (sr-Cyrl-ME)"},
+		{0x641A, "Bosnian (Cyrillic) (bs-Cyrl)"},
+		{0x681A, "Bosnian (Latin) (bs-Latn)"},
+		{0x6C1A, "Serbian (Cyrillic) (sr-Cyrl)"},
+		{0x701A, "Serbian (Latin) (sr-Latn)"},
+		{0x082C, "Azerbaijani (Cyrillic) Azerbaijan (az-Cyrl-AZ)"},
+		{0x742C, "Azerbaijani (Cyrillic) (az-Cyrl)"},
+		{0x082E, "Lower Sorbian Germany (dsb-DE)"},
+		{0x103B, "Sami (Lule) Norway (smj-NO)"},
+		{0x143B, "Sami (Lule) Sweden (smj-SE)"},
+		{0x183B, "Sami (Southern) Norway (sma-NO)"},
+		{0x1C3B, "Sami (Southern) Sweden (sma-SE)"},
+		{0x203B, "Sami (Skolt) Finland (sms-FI)"},
+		{0x243B, "Sami (Inari) Finland (smn-FI)"},
+		{0x0843, "Uzbek (Cyrillic) Uzbekistan (uz-Cyrl-UZ)"},
+		{0x7843, "Uzbek (Cyrillic) (uz-Cyrl)"},
+		{0x0C51, "Dzongkha Bhutan (dz-BT)"},
+		{0x0C13, "?"}, // previously Dzongkha under Dutch
+		{0x005C, "?"}, // previously Chinese under Cherokee
+		{0x084D, "?"}, // previously Azerbaijani under Assamese
+		{0x2023, "?"}, // previously Bosnian under Belarusian
+		{0x2891, "?"}, // previously Serbian under Scottish Gaelic
+		{0x0880, "?"}, // previously Uzbek under Uyghur
 	}
 
 	for _, tt := range tests {
-		t.Run(tt.out, func(t *testing.T) {
+		got := PrettyResourceLang(ResourceLang(tt.id&0x3ff), int(tt.id>>10))
+		if got != tt.out {
+			t.Errorf("LANGID 0x%04x: got %q, want %q", tt.id, got, tt.out)
+		}
+	}
 
-			prettyRsrcLang := PrettyResourceLang(tt.in.lang, tt.in.subLang)
-			if prettyRsrcLang != tt.out {
-				t.Fatalf("pretty resource language failed, got %v, want %v",
-					prettyRsrcLang, tt.out)
-			}
-		})
+	// Existing exported full-LCID constant still works when passed directly.
+	if got := PrettyResourceLang(LangChineseSimplified, 0x2); got != "Chinese (Simplified) People's Republic Of China (zh-CN)" {
+		t.Errorf("LangChineseSimplified/0x2: got %q", got)
 	}
 }
 

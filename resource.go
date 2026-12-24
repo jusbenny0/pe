@@ -1248,7 +1248,7 @@ func (lang ResourceLang) String() string {
 		LangCatalan:           "Catalan (ca)",
 		LangCentralKurdish:    "Central Kurdish (ku)",
 		LangCherokee:          "Cherokee (chr)",
-		0x0004:                "Chinese (zh)",
+		0x0004:                "Chinese (zh)", // LANG_CHINESE
 		LangChineseSimplified: "Chinese (Simplified) (zh)",
 		LangCorsican:          "Corsican (co)",
 		LangCroatian:          "Croatian (hr)",
@@ -1753,13 +1753,13 @@ func PrettyResourceLang(lang ResourceLang, subLang int) string {
 			0x1f: SubLangCherokee,
 			0x1:  SubLangCherokeeUnitedStates,
 		},
-		0x0004: {
+		0x0004: { // LANG_CHINESE
+			0x0:  SubLangChineseSimplified,
 			0x1:  SubLangChineseTraditionalTaiwan,
 			0x2:  SubLangChineseSimplifiedPeoplesRepublicOfChina,
 			0x3:  SubLangChineseTraditionalHongKongSar,
 			0x4:  SubLangChineseSimplifiedSingapore,
 			0x5:  SubLangChineseTraditionalMacaoSar,
-			0x1e: SubLangChineseSimplified,
 			0x1f: SubLangChineseTraditional,
 		},
 		LangChineseSimplified: {
